@@ -1,0 +1,2 @@
+# keep the starter CSVs byte-for-byte (no line-ending conversion)
+data/*.csv -text
