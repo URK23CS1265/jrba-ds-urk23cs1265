@@ -35,6 +35,11 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
+# ---- Task 4: one test per bug in stats_utils.py ----
+def test_pct_change_negative_when_value_drops():
+    assert stats_utils.pct_change(250, 200) == -20.0
+
+
 # ---- Task 1: analysis.py ----
 def test_clean_orders_does_not_change_input():
     raw = analysis.load_raw("data/orders.csv")
