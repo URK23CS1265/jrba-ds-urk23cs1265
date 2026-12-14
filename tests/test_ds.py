@@ -59,6 +59,10 @@ def test_bonferroni_multiplies_and_caps_at_one():
     assert stats_utils.bonferroni([0.02, 0.5]) == [0.04, 1.0]
 
 
+def test_mape_skips_zero_actuals():
+    assert stats_utils.mape([100, 0, 200], [90, 5, 230]) == 12.5
+
+
 # ---- Task 1: analysis.py ----
 def test_clean_orders_does_not_change_input():
     raw = analysis.load_raw("data/orders.csv")
