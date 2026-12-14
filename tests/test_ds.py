@@ -44,6 +44,10 @@ def test_sample_std_divides_by_n_minus_1():
     assert stats_utils.sample_std([2, 4, 4, 4, 5, 5, 7, 9]) == 2.138
 
 
+def test_proportion_ci_standard_error():
+    assert stats_utils.proportion_ci(48, 1200) == (0.0289, 0.0511)
+
+
 # ---- Task 1: analysis.py ----
 def test_clean_orders_does_not_change_input():
     raw = analysis.load_raw("data/orders.csv")
