@@ -48,6 +48,12 @@ def test_proportion_ci_standard_error():
     assert stats_utils.proportion_ci(48, 1200) == (0.0289, 0.0511)
 
 
+def test_two_sided_p_handles_negative_and_zero_z():
+    assert stats_utils.two_sided_p(1.96) == 0.05
+    assert stats_utils.two_sided_p(-2.896) == 0.0038
+    assert stats_utils.two_sided_p(0) == 1.0
+
+
 # ---- Task 1: analysis.py ----
 def test_clean_orders_does_not_change_input():
     raw = analysis.load_raw("data/orders.csv")
